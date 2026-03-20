@@ -18,13 +18,14 @@ public class RecordHelper {
         if(MediaRecord != null){
             MediaRecord.release();
             MediaRecord = null;
+            isPause = false;
         }
     }
 
     public void PauseRecord(){
         if(MediaRecord != null){
             MediaRecord.pause();
-            MediaRecord = null;
+            isPause = true;
         }
     }
 

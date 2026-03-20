@@ -1,4 +1,4 @@
-package com.example.pr13_03;
+package com.example.pr13_03.presentations;
 
 import android.Manifest;
 import android.content.res.ColorStateList;
@@ -9,18 +9,14 @@ import android.os.Environment;
 import android.view.View;
 import android.widget.ImageView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
+import com.example.pr13_03.R;
 import com.example.pr13_03.datas.permissions.PermissionHelper;
 import com.example.pr13_03.datas.players.PlayerHelper;
 import com.example.pr13_03.datas.records.RecordHelper;
 
 import java.io.File;
-import java.security.Permission;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -51,7 +47,7 @@ public class MainActivity extends AppCompatActivity {
         PathRecords = String.valueOf(getExternalFilesDir(Environment.DIRECTORY_MUSIC));
         File RecordingsDirectory = new File(PathRecords);
         if (!RecordingsDirectory.exists())
-            RecordingsDirectory.mkdir();
+            RecordingsDirectory.mkdirs();
         bthRecords.setOnClickListener(v -> {
             if(record.MediaRecord != null) {
                 if(record.isPause == true){
