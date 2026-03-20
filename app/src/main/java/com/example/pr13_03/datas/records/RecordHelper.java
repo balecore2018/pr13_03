@@ -20,6 +20,14 @@ public class RecordHelper {
             MediaRecord = null;
         }
     }
+
+    public void PauseRecord(){
+        if(MediaRecord != null){
+            MediaRecord.pause();
+            MediaRecord = null;
+        }
+    }
+
     public void StartRecord(String pathFile){
         try{
             File OutFile = new File(pathFile);
